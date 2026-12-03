@@ -656,8 +656,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
     initNavigationButtons();
 
-    mNavigationController = new NavigationController(
-        this, v -> onSettingsOptionSelected(), v -> openVoiceInstructionsSettings(), this::updateBottomWidgetsOffset);
+    mNavigationController =
+        new NavigationController(this, this::onSettingsOptionSelected, this::openVoiceInstructionsSettings,
+                                 this::onNavTrackRecordingClicked, this::updateBottomWidgetsOffset);
     // TrafficManager.INSTANCE.attach(mNavigationController);
     initOnmapDownloader();
     initPositionChooser();
@@ -2176,6 +2177,18 @@ public class MwmActivity extends BaseMwmFragmentActivity
       toggleTrackRecordingPP();
     else
       startTrackRecording();
+  }
+
+  private void onNavTrackRecordingClicked()
+  {
+    if (!TrackRecorder.nativeIsTrackRecordingEnabled())
+    {
+      startTrackRecording();
+      return;
+    }
+    mNavigationController.collapseNavMenu();
+    if (!isTrackRecordingPPOpened())
+      showTrackRecordingPP();
   }
 
   private void toggleTrackRecordingPP()
